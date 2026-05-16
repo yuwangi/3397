@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="yw.mapper.EmployeeMapper">
+
+    <resultMap id="EmployeeVOMap" type="yw.pojo.vo.EmployeeVO">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="age" column="age"/>
+        <result property="gender" column="gender"/>
+        <!-- 一对一关联映射 -->
+        <association property="department" javaType="yw.pojo.entity.Department">
+            <id property="id" column="dept_id"/>
+            <result property="deptName" column="dept_name"/>
+            <result property="location" column="location"/>
+        </association>
+    </resultMap>
+
+    <select id="selectAll" resultType="yw.pojo.entity.Employee">
+        select * from t_employee
+    </select>
+
+    <select id="selectEmployeeWithDept" resultMap="EmployeeVOMap">
+        SELECT e.*, d.dept_name, d.location
+        FROM t_employee e
+        LEFT JOIN t_department d ON e.dept_id = d.id
+    </select>
+
+</mapper>
